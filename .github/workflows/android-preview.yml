@@ -1,0 +1,34 @@
+name: Android preview APK
+# Builds a debug APK and publishes it as the "preview" pre-release, giving a stable
+# direct-download link for testing on a phone:
+# https://github.com/<owner>/<repo>/releases/download/preview/ShortDramaMaker-preview.apk
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Backend URL baked into the APK (e.g. https://api.example.com)"
+        required: false
+        default: "http://10.0.2.2:8000"
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: android } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :app:assembleDebug -PSDM_API_BASE_URL=${{ inputs.api_base_url }}
+      - run: cp app/build/outputs/apk/debug/app-debug.apk ShortDramaMaker-preview.apk
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete preview --yes --cleanup-tag || true
+          gh release create preview ShortDramaMaker-preview.apk --prerelease \
+            --target "${{ github.sha }}" --title "Preview build (test only)" \
+            --notes "Debug test build of ${{ github.sha }}. Backend: ${{ inputs.api_base_url }}. Not for distribution; generation uses demo providers until a backend with API keys is connected."
