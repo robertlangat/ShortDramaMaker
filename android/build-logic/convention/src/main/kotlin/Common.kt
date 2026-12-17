@@ -14,7 +14,7 @@ object Sdk {
     const val TARGET = 36   // Google Play requirement from 31 Aug 2026
 }
 
-val Project.libs: VersionCatalog
+internal val Project.versionCatalog: VersionCatalog
     get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
 internal fun Project.configureKotlinAndroid(ext: CommonExtension<*, *, *, *, *, *>) {
@@ -48,4 +48,4 @@ internal fun Project.configureKotlinAndroid(ext: CommonExtension<*, *, *, *, *, 
     }
 }
 
-internal fun Project.lib(alias: String) = libs.findLibrary(alias).get()
+internal fun Project.lib(alias: String) = versionCatalog.findLibrary(alias).get()
