@@ -2,7 +2,7 @@
 
 AI-powered Android app for turning story ideas, scripts, photos and audio recordings into short dramas, animated stories and social videos. Package: `com.shortdramamaker.ai`.
 
-> **Status (read this first).** The backend and admin dashboard are built and tested. The Android app is written in full (Kotlin, Compose, multi-module) but **has not been compiled yet**: the environment it was written in had no access to Google's Maven or the Android SDK. The first task is a Gradle sync and build; see [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md). Until provider API keys are added, generation runs on clearly labelled **demo providers** that produce sample media.
+> **Status.** Backend (48 tests) and admin dashboard pass CI. The Android app **compiles in GitHub Actions** (debug APK, unit tests and lint pass) but has not yet been run on a device or emulator, and its Compose UI tests haven't run. Until provider API keys are added, generation uses clearly labelled **demo providers** that produce sample media. See [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md).
 
 ## Repository layout
 

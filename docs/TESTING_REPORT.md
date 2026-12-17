@@ -10,7 +10,7 @@ Linux, 2 vCPU, Python 3.13, PostgreSQL 16, Redis, FFmpeg 6.1, Node 22.
 |---|---|---|---|
 | Backend (FastAPI) | ✅ runs (uvicorn) | ✅ **48 / 48 passed** (≈3.7 min) | `ruff` clean. Alembic migration applied from scratch by the test suite. |
 | Admin dashboard | ✅ `tsc -b && vite build` | ✅ manual run in headless Chromium against the live API | Sign-in, Overview stats, templates list and configuration page rendered with live data; no console errors |
-| Android app | ❌ **not compiled** | ❌ not run | Written in full. Unit tests and Compose UI tests are included but have not been executed. Only static checks (bracket balance, imports) were run. |
+| Android app | ✅ `assembleDebug` in GitHub Actions | ✅ JVM unit tests + `lintDebug` pass in CI | Compiled on GitHub runners (this workspace can't reach Google Maven). Three build fixes were needed. **Not yet run on a device or emulator; Compose UI tests (`connectedDebugAndroidTest`) not yet run.** |
 
 ## Backend coverage (all passing)
 - **Full user journey** (`test_journey.py`), the spec's 14 steps:
@@ -46,8 +46,8 @@ A 30 s Quick Generate run in demo mode produced `1080×1920, h264/aac, 30.000 s,
 ## Not verified
 - Any live call to OpenAI, Google or ElevenLabs (no keys available).
 - Firebase Auth, FCM, Google Play Billing and AdMob against real services. The server-side verification logic is unit-tested.
-- The whole Android app: compile, unit tests, Compose UI tests, lint, APK/AAB.
+- The Android app on a real device or emulator, its Compose UI tests, and a signed release AAB.
 
 ## Next steps to close the gaps
-1. Allow `dl.google.com`, `maven.google.com`, `repo.maven.apache.org`, `plugins.gradle.org` and `services.gradle.org` (or build locally), then run `./gradlew :app:assembleDebug testDebugUnitTest lintDebug` and fix any compile errors.
+1. Install the debug APK from the latest Android Actions run on a device or emulator, pointed at a running backend, and walk through the main flows. Run `./gradlew connectedDebugAndroidTest` on an emulator.
 2. Add provider keys in a staging backend and re-run `test_journey.py` with `GENERATION_MODE=production` and the real providers selected.

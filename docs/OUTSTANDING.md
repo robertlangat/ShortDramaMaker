@@ -26,7 +26,7 @@
 - Which video model is the default, balancing quality against cost.
 
 ## Known limitations (honest list)
-- **The Android app has not been compiled.** Google Maven and the Android SDK were blocked where it was written. Expect a round of compile fixes on the first build.
+- **The Android app compiles in CI but hasn't been run on a device yet.** Expect UI and behaviour fixes once it's used against a real backend.
 - Real AI providers are implemented from documentation and tested against mocked HTTP, but **none were called live** because no keys were available.
 - Speaker diarization: `whisper-1` does not separate speakers, so speakers are assigned by hand.
 - The "Audio" export shares the rendered soundtrack (`.m4a`). Per-stem export (dialogue / music separately) is not implemented.
