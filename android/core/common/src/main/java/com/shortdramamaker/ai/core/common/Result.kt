@@ -7,7 +7,7 @@ sealed interface AppResult<out T> {
 }
 
 sealed class AppError(open val message: String) {
-    data object Offline : AppError("You're offline. Your changes are saved and will sync later.")
+    data object Offline : AppError("Can't reach the Short Drama Maker server. Check your internet connection and try again.")
     data object Unauthorized : AppError("Please sign in again.")
     data class InsufficientCredits(val needed: Int, val balance: Int) :
         AppError("You need $needed credits but have $balance.")
