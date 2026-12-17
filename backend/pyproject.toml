@@ -1,0 +1,23 @@
+[project]
+name = "shortdramamaker-backend"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = ["B008"]  # FastAPI Depends() in defaults is idiomatic
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B017"]
+# provider calls in loops are wrapped in lambdas that run synchronously inside with_retry
+"app/services/production.py" = ["B023"]
+"app/tasks/worker.py" = ["B023"]
+"alembic/versions/*" = ["E501", "I001", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

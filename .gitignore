@@ -1,0 +1,28 @@
+# secrets — never commit
+.env
+*.env.local
+**/google-services.json
+**/keystore.properties
+*.jks
+*.keystore
+**/service-account*.json
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+backend/data/
+# node
+node_modules/
+admin-dashboard/dist/
+# android / gradle
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+captures/
+.kotlin/
+# os
+.DS_Store

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <!-- board -->
+  <path fill="#FFFFFF" d="M34,46 H74 A6,6 0 0 1 80,52 V74 A6,6 0 0 1 74,80 H34 A6,6 0 0 1 28,74 V52 A6,6 0 0 1 34,46 Z"/>
+  <!-- clapper stick -->
+  <path fill="#FFFFFF" d="M28,40 L72,29 L75,38 L31,49 Z"/>
+  <path fill="#8B5CF6" d="M38,37.5 L45,35.8 L41,46.4 L34,48.1 Z M53,33.8 L60,32.1 L56,42.7 L49,44.4 Z M68,30 L73.2,28.7 L71,38.9 L64,40.6 Z"/>
+  <!-- play -->
+  <path fill="#8B5CF6" d="M47,54 L63,63 L47,72 Z"/>
+  <!-- sparkles -->
+  <path fill="#22D3EE" d="M81,20 Q81,28 89,28 Q81,28 81,36 Q81,28 73,28 Q81,28 81,20 Z"/>
+  <path fill="#FFFFFF" d="M86,40 Q86,44.5 90.5,44.5 Q86,44.5 86,49 Q86,44.5 81.5,44.5 Q86,44.5 86,40 Z"/>
+</svg>

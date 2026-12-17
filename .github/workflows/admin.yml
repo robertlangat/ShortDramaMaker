@@ -1,0 +1,16 @@
+name: Admin dashboard
+on:
+  push: { branches: [main], paths: ["admin-dashboard/**", ".github/workflows/admin.yml"] }
+  pull_request: { paths: ["admin-dashboard/**", ".github/workflows/admin.yml"] }
+
+defaults: { run: { working-directory: admin-dashboard } }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: admin-dashboard/package-lock.json }
+      - run: npm ci
+      - run: npm run build
